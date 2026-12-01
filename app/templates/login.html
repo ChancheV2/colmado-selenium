@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<section class="tarjeta login">
+  <h1>Iniciar sesión</h1>
+  <form id="form-login" method="post" novalidate>
+    <label for="usuario">Usuario</label>
+    <input type="text" id="usuario" name="usuario" value="{{ usuario }}" autocomplete="off">
+    <label for="clave">Contraseña</label>
+    <input type="password" id="clave" name="clave">
+    <button type="submit" id="btn-login">Entrar</button>
+  </form>
+</section>
+{% endblock %}

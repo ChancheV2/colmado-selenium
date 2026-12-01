@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Colmado Don Gabo{% endblock %} · Inventario</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="marca">🛒 Colmado Don Gabo <span>Inventario</span></div>
+    {% if session.usuario %}
+    <nav>
+      <span id="usuario-activo">{{ session.nombre }}</span>
+      <a href="{{ url_for('productos') }}" id="nav-productos">Productos</a>
+      <a href="{{ url_for('logout') }}" id="btn-logout" class="btn-sec">Cerrar sesión</a>
+    </nav>
+    {% endif %}
+  </header>
+  <main class="contenedor">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}
+      <div id="mensajes">
+        {% for cat, msg in mensajes %}
+          <div class="alerta alerta-{{ cat }}" data-tipo="{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

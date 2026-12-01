@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Productos{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <div class="cabecera">
+    <h1>Productos</h1>
+    <a href="{{ url_for('producto_nuevo') }}" id="btn-nuevo" class="btn">+ Nuevo producto</a>
+  </div>
+  <form id="form-buscar" method="get" class="buscar">
+    <input type="text" id="buscar" name="q" value="{{ q }}" placeholder="Buscar por nombre o categoría">
+    <button type="submit" id="btn-buscar">Buscar</button>
+    {% if q %}<a href="{{ url_for('productos') }}" id="btn-limpiar" class="btn-sec">Limpiar</a>{% endif %}
+  </form>
+  <p id="total-productos">Total: {{ productos|length }}</p>
+  {% if productos %}
+  <table id="tabla-productos">
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio (RD$)</th><th>Cantidad</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr data-id="{{ p.id }}">
+        <td class="col-id">{{ p.id }}</td>
+        <td class="col-nombre">{{ p.nombre }}</td>
+        <td class="col-categoria">{{ p.categoria }}</td>
+        <td class="col-precio">{{ "%.2f"|format(p.precio) }}</td>
+        <td class="col-cantidad">{{ p.cantidad }}</td>
+        <td class="acciones">
+          <a href="{{ url_for('producto_editar', pid=p.id) }}" class="btn-editar">Editar</a>
+          <a href="{{ url_for('producto_eliminar', pid=p.id) }}" class="btn-eliminar">Eliminar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p id="sin-resultados" class="vacio">No hay productos para mostrar.</p>
+  {% endif %}
+</section>
+{% endblock %}

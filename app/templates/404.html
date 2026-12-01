@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}No encontrado{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1 id="titulo-404">Producto no encontrado</h1>
+  <p>El registro que buscas no existe o ya fue eliminado.</p>
+  <a href="{{ url_for('inicio') }}" class="btn">Volver</a>
+</section>
+{% endblock %}

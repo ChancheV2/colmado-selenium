@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<section class="tarjeta formulario">
+  <h1 id="titulo-form">{{ titulo }}</h1>
+  <form id="form-producto" method="post" novalidate>
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" value="{{ datos.nombre }}">
+    <label for="categoria">Categoría</label>
+    <select id="categoria" name="categoria">
+      <option value="">-- Selecciona --</option>
+      {% for c in categorias %}
+      <option value="{{ c }}" {% if c == datos.categoria %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <label for="precio">Precio (RD$)</label>
+    <input type="text" id="precio" name="precio" value="{{ datos.precio }}">
+    <label for="cantidad">Cantidad</label>
+    <input type="text" id="cantidad" name="cantidad" value="{{ datos.cantidad }}">
+    <div class="botones">
+      <button type="submit" id="btn-guardar">{{ boton }}</button>
+      <a href="{{ url_for('productos') }}" id="btn-cancelar" class="btn-sec">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

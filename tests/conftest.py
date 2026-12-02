@@ -23,7 +23,7 @@ CARPETA_CAPTURAS = os.path.join(RAIZ, "reportes", "capturas")
 PUERTO = int(os.environ.get("PUERTO_PRUEBAS", "5055"))
 
 USUARIO_VALIDO = "gabriel"
-CLAVE_VALIDA = "Colmado2024"
+CLAVE_VALIDA = "Colmado2026"
 
 
 # ---------------- Servidor y base de datos ----------------

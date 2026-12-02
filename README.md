@@ -14,8 +14,8 @@ Es una app web para manejar el inventario de un colmado. Tiene login y un CRUD d
 
 ## Enlaces
 
-- Tablero de Jira: _(pegar enlace)_
-- Video demostrativo: _(pegar enlace)_
+- Tablero de Jira: https://gabriel-sanchez-itla.atlassian.net/jira/software/projects/SCRUM/summary?atlOrigin=eyJpIjoiOTk3MmZiMzMyYWRkNDJkMGJhNjMxYWEwMjExNTdmOTkiLCJwIjoiaiJ9
+- Video demostrativo: https://youtu.be/SgABry9ywR0
 
 ## Cómo correrlo
 
